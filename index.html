@@ -7169,6 +7169,10 @@ async function mergeImported(perGame) {
   return out;
 }
 
+function escapeImportFileName(name) {
+  return String(name).replace(/[&<>"]/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]; });
+}
+
 function renderImportReport(out, unknown) {
   const el = document.getElementById('importReport');
   const games = Object.keys(out);
@@ -7213,7 +7217,7 @@ function renderImportReport(out, unknown) {
   }
 
   if (unknown.length > 0) {
-    html += `<div class="note warn" style="margin-top:8px;">Nierozpoznane pliki (nazwa nie wskazuje gry — oczekiwane np. lotto.csv, multi_multi.csv): ${unknown.join(', ')}.</div>`;
+    html += `<div class="note warn" style="margin-top:8px;">Nierozpoznane pliki (nazwa nie wskazuje gry — oczekiwane np. lotto.csv, multi_multi.csv): ${unknown.map(escapeImportFileName).join(', ')}.</div>`;
   }
   if (out.persistError) {
     html += '<div class="note warn" style="margin-top:8px;">Uwaga: nie udało się zapisać danych w IndexedDB (tryb prywatny?) — import działa do zamknięcia strony. Utrwal go przyciskiem „Pobierz zaktualizowany HTML”.</div>';
